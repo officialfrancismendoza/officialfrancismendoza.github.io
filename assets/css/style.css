@@ -1,19 +1,22 @@
 
 /* Global Style Start */
 :root {
-    /* Font */
-    --primary_font-family: 'Satoshi', sans-serif;
-    /* Color */
-    --primary_color: #EFF1F5;
-    --secondary_color: #5E6AD2;
-    --accent_color: #2D374C;
-    --color_one: #131722;
-    --color_two: #EAFBF2;
-    --default_color: #FFFFFF;
-    /* Text Color */
-    --text_color: #C0C6D6;
-    /* BG */
-    --primary_bg: #0D111A;
+  /* Font */
+  --primary_font-family: 'Satoshi', sans-serif;
+
+  /* Core Color Palette */
+  --primary_color: #F0F4FA;           /* Light text for contrast */
+  --secondary_color: #00AEEF;         /* Cerulean blue (highlight/accent) */
+  --accent_color: #1F2A38;            /* Slightly brighter gray-blue for buttons/cards */
+  --color_one: #121821;               /* Base dark gray (near black) */
+  --color_two: #1E2633;               /* Used for section backgrounds/cards */
+  --default_color: #FFFFFF;           /* Pure white, use sparingly */
+
+  /* Text */
+  --text_color: #C8CFD9;              /* Subtle gray-blue, great for body text */
+
+  /* Backgrounds */
+  --primary_bg: #0D111A;              /* Very dark gray (body bg) */
 }
 
 /* selection */
