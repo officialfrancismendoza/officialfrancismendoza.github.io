@@ -1,0 +1,15 @@
+[
+  {
+    "slug": "2026-12-28-theatre-not-cryptography",
+    "categories": [
+      "Cryptography"
+    ],
+    "title": "Theatre, not cryptography: how this site seals its text",
+    "date": "2026-12-28",
+    "summary": "Much of this site arrives scrambled and resolves when you hover over it. It looks like decryption. It is not.",
+    "tags": [
+      "meta",
+      "web"
+    ]
+  }
+]

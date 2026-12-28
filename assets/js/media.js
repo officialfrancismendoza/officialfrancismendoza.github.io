@@ -1,0 +1,13 @@
+// YOUR MEDIA. Add a line under videos or articles; YouTube thumbnails appear automatically.
+window.MEDIA = {
+  videos: [
+    { title: 'Byzantine Swaps: A Rigorously Secure Way for Cross-Chain Asset Exchange', source: 'LF Decentralized Trust', url: 'https://www.youtube.com/watch?v=0fuiwsYtUGI&t=5s' },
+    { title: 'Arab Blockchain Week 2021, 2nd Day: Francis Mendoza', source: 'Arab Blockchain Week', url: 'https://www.youtube.com/watch?v=_3-GD5vigbk&t=18s' },
+    { title: 'Future Now: Blockchain and the Internet of Things', source: 'The State Press', url: 'https://www.youtube.com/watch?v=aeFo5nqqL4Q' },
+  ],
+  articles: [
+    { title: 'Fil-Am programmer creates cybersecurity system to protect US critical infra', source: 'Newsbytes.PH', date: '2025', url: 'https://newsbytes.ph/2025/06/29/fil-am-programmer-creates-cybersecurity-system-to-protect-us-critical-infra/' },
+    { title: 'Young Pinoy joins US Intel team under Hacking for Defense program', source: 'SunStar Iloilo', date: '2021', url: 'https://www.sunstar.com.ph/iloilo/filipino-abroad/young-pinoy-joins-us-intel-team-under-hacking-for-defense-program' },
+    { title: 'Future Now: Blockchain and the Internet of Things', source: 'The State Press', date: '2020', url: 'https://www.statepress.com/article/2020/02/sppodcast-future-now-bitcoin-and-the-internet-of-things' },
+  ],
+};

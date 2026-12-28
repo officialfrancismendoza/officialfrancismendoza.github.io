@@ -1,0 +1,68 @@
+// Scans blog/ (including subfolders) and writes blog/index.json. Runs on every deploy; run it locally to preview.
+import { execFileSync } from 'node:child_process';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const dir = join(root, 'blog');
+
+const unquote = (s) => s.trim().replace(/^(["'])(.*)\1$/, '$2');
+const plain = (s) => s
+  .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+  .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+  .replace(/<[^>]+>/g, '')
+  .replace(/[*_`~]/g, '')
+  .replace(/\s+/g, ' ')
+  .trim();
+
+function addedDate(file) {
+  try {
+    const log = execFileSync('git', ['log', '--diff-filter=A', '--follow', '--format=%as', '--', file], { cwd: root, encoding: 'utf8' });
+    return log.trim().split('\n').pop();
+  } catch { return ''; }
+}
+
+function read(name) {
+  const slug = name.replace(/\.md$/i, '');
+  const folders = slug.split('/');
+  const file = folders.pop();
+  let text = readFileSync(join(dir, name), 'utf8').replace(/^\uFEFF/, '').replace(/\r/g, '');
+  const meta = {};
+  const front = text.match(/^---\n([\s\S]*?)\n---\n/);
+  if (front) {
+    for (const line of front[1].split('\n')) {
+      const m = line.match(/^(\w+):\s*(.*)$/);
+      if (m) meta[m[1].toLowerCase()] = unquote(m[2]);
+    }
+    text = text.slice(front[0].length);
+  }
+  const prose = text.replace(/^(```|~~~)[\s\S]*?^\1.*$/gm, '');
+  const heading = prose.match(/^#\s+(.+)$/m);
+  const paragraph = prose.split(/\n\s*\n/).map((b) => b.trim())
+    .find((b) => b && !/^(#|>|[-*+] |\d+\. |\||!\[|<|---)/.test(b)) || '';
+  const fromName = file.match(/^(\d{4}-\d{2}-\d{2})[-_ ]*(.*)$/);
+  const nameTitle = (fromName ? fromName[2] : file).replace(/[-_]+/g, ' ').replace(/^./, (c) => c.toUpperCase());
+  let summary = meta.summary || plain(paragraph);
+  if (summary.length > 180) summary = summary.slice(0, 180).replace(/\s+\S*$/, '') + '…';
+  const list = (s) => (s || '').replace(/^\[|\]$/g, '').split(',').map(unquote).filter(Boolean);
+  // Front matter wins; otherwise the folder path is the topic.
+  const named = list(meta.category || meta.categories);
+  return {
+    slug,
+    categories: named.length ? named : folders.length ? [folders.join('/')] : [],
+    title: meta.title || (heading && plain(heading[1])) || nameTitle || file,
+    date: meta.date || fromName?.[1] || addedDate(join('blog', name)) || new Date().toISOString().slice(0, 10),
+    summary,
+    tags: list(meta.tags),
+  };
+}
+
+const posts = readdirSync(dir, { recursive: true })
+  .map((n) => n.replace(/\\/g, '/'))
+  .filter((n) => /\.md$/i.test(n) && !n.split('/').some((part) => part.startsWith('_')) && !/(^|\/)readme\.md$/i.test(n))
+  .map(read)
+  .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+
+writeFileSync(join(dir, 'index.json'), JSON.stringify(posts, null, 2) + '\n');
+console.log(`Indexed ${posts.length} post(s).`);

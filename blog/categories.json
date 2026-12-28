@@ -1,0 +1,5 @@
+[
+  { "name": "Cryptography", "description": "Primitives, protocols and post-quantum migration." },
+  { "name": "Research", "description": "Papers, experiments and open questions." },
+  { "name": "Reflections", "description": "Career, craft and everything else." }
+]
