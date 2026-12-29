@@ -25,8 +25,8 @@ window.PAPERS = [
   {
     title: 'Arbiter: Improved Smart City Operations through Decentralized Autonomous Organization',
     authors: 'Francis Mendoza, Hans Walter Behrens',
-    venue: '2020 IEEE International Symposium on Technology and Society (ISTAS)',
-    year: 2024,
+    venue: 'IEEE International Symposium on Technology and Society (ISTAS)',
+    year: 2020,
     note: '',
     links: [
       { label: 'IEEE', url: 'https://ieeexplore.ieee.org/abstract/document/9462219/' },
