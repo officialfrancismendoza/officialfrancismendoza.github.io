@@ -108,9 +108,12 @@
       if (!res.ok) throw new Error(res.status);
       const body = renderMarkdown(await res.text(), slug);
       if (mine !== request) return;
+      // With an author, the date moves from the line above the title into the byline below it.
+      const labels = [post.author ? '' : post.date, ...(post.categories || []), ...(post.tags || []).map((t) => `#${t}`)].filter(Boolean);
       el.innerHTML = `<a class="back" href="#/writing">← All writing</a>
-        <p class="eyebrow">${escapeHtml([post.date, ...(post.categories || []), ...(post.tags || []).map((t) => `#${t}`)].join(' · '))}</p>
+        ${labels.length ? `<p class="eyebrow">${escapeHtml(labels.join(' · '))}</p>` : ''}
         <h1 data-seal>${escapeHtml(post.title)}</h1>
+        ${post.author ? `<p class="byline"><span data-seal>${escapeHtml(post.author)}</span> · <time datetime="${escapeHtml(post.date)}">${escapeHtml(post.date)}</time></p>` : ''}
         ${body}`;
       document.title = `${post.title} · ${TITLE}`;
       Seal.scan(el);

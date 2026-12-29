@@ -21,6 +21,7 @@ Optional front matter overrides the defaults:
 
     ---
     title: My post
+    author: Your Name
     date: 2026-12-28
     summary: One sentence.
     tags: pqc, rust

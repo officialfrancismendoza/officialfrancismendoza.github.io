@@ -131,6 +131,7 @@ figcaption { font-size: 10px; letter-spacing: .24em; color: var(--muted); paddin
 
 /* article */
 #post { max-width: 70ch; }
+.byline { margin-top: 10px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .back { display: inline-block; font-size: 12px; margin-bottom: 28px; }
 .prose { margin-top: 32px; }
 .prose > * { margin-bottom: 18px; }

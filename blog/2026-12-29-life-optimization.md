@@ -1,5 +1,6 @@
 ---
 title: "The Optimization Of The Game Of Life"
+author: "Francis Mendoza"
 category: Philosophy
 tags: life, existentialism
 ---

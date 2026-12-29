@@ -78,6 +78,7 @@ function read(name) {
     slug,
     categories: named.length ? named : folders.length ? [folders.join('/')] : [],
     title: meta.title || (heading && plain(heading[1])) || nameTitle || file,
+    author: meta.author || undefined,
     date: meta.date || fromName?.[1] || addedDate(join('blog', name)) || new Date().toISOString().slice(0, 10),
     summary,
     tags: list(meta.tags),
