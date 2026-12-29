@@ -1,7 +1,7 @@
 // Scans blog/ (including subfolders) and writes blog/index.json. Runs on every deploy; run it locally to preview.
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -23,6 +23,31 @@ function addedDate(file) {
   } catch { return ''; }
 }
 
+// Case-sensitive, like the Linux server: a Windows file check would not be.
+function exists(path) {
+  let at = root;
+  return relative(root, path).split(sep).every((part) => {
+    try {
+      if (!readdirSync(at).includes(part)) return false;
+    } catch { return false; }
+    at = join(at, part);
+    return true;
+  });
+}
+
+// Same rules as assets/js/app.js: assets/ and / are from the site root, the rest from the post's folder.
+function checkImages(name, prose) {
+  const text = prose.replace(/`[^`\n]*`/g, '');
+  for (const [, angled, bare, html] of text.matchAll(/!\[[^\]]*\]\(\s*(?:<([^>]+)>|([^)\s]+))|<img\b[^>]*?\ssrc=["']([^"']+)["']/gi)) {
+    const src = angled || bare || html;
+    if (/^([a-z][a-z0-9+.-]*:|\/\/|#)/i.test(src)) continue;
+    let path = src.split(/[?#]/)[0];
+    try { path = decodeURIComponent(path); } catch { /* keep as written */ }
+    const from = path.startsWith('/') || /^(\.\/)?assets\//.test(path) ? root : dirname(join(dir, name));
+    if (!exists(join(from, path))) console.warn(`::warning file=blog/${name}::Missing image: ${src}`);
+  }
+}
+
 function read(name) {
   const slug = name.replace(/\.md$/i, '');
   const folders = slug.split('/');
@@ -38,6 +63,7 @@ function read(name) {
     text = text.slice(front[0].length);
   }
   const prose = text.replace(/^(```|~~~)[\s\S]*?^\1.*$/gm, '');
+  checkImages(name, prose);
   const heading = prose.match(/^#\s+(.+)$/m);
   const paragraph = prose.split(/\n\s*\n/).map((b) => b.trim())
     .find((b) => b && !/^(#|>|[-*+] |\d+\. |\||!\[|<|---)/.test(b)) || '';

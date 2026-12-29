@@ -13,7 +13,8 @@ Add a Markdown file to `blog/` and push (uploading through the GitHub website wo
 - File name: `2026-12-28-my-post.md`. The date prefix is optional; without it the date the file was added is used.
 - Title: the first `# Heading`, else the file name.
 - Summary: the first paragraph.
-- Images: put them next to the post, for example `blog/images/diagram.png`, and write `![Diagram](images/diagram.png)`.
+- Images: put diagrams in `assets/diagrams/` and pictures in `assets/images/`, then write `![Description](assets/diagrams/name.svg)`. A path starting with `assets/` works from any post folder; other relative paths are read from the post's own folder.
+- Names must match exactly, including case and extension (`.jpg`, `.jpeg` and `.jfif` differ). The build warns about missing images.
 - Drafts: files starting with `_` are not listed. They are still publicly readable, so keep secrets out.
 
 Optional front matter overrides the defaults:

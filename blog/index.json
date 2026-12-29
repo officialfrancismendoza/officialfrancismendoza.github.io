@@ -1,5 +1,18 @@
 [
   {
+    "slug": "2026-12-29-life-optimization",
+    "categories": [
+      "Philosophy"
+    ],
+    "title": "The Optimization Of The Game Of Life",
+    "date": "2026-12-29",
+    "summary": "Life is a meta-game: the greatest in all the history of existence. Marked with smaller sub-games and billions of autonomous actors with varying capabilities and incentives. There…",
+    "tags": [
+      "meta",
+      "life"
+    ]
+  },
+  {
     "slug": "2026-12-28-theatre-not-cryptography",
     "categories": [
       "Cryptography"

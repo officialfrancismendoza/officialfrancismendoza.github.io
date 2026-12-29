@@ -1,7 +1,7 @@
 ---
 title: "The Optimization Of The Game Of Life"
 category: Philosophy
-tags: meta, life
+tags: life, existentialism
 ---
 
 ![The game of life: a solitary traveler confronting an uncertain future](assets/images/game-of-life-cover.jpeg)

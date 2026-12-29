@@ -19,18 +19,21 @@
     // The page header already shows the title.
     const first = doc.firstElementChild;
     if (first?.tagName === 'H1') first.remove();
-    // Relative paths are relative to the post's folder; links to other posts become routes.
+    // Paths starting with assets/ are from the site root, so they work from any post folder.
+    // Other relative paths are relative to the post's folder; links to other posts become routes.
     const relative = (u) => u && !/^([a-z][a-z0-9+.-]*:|\/|#)/i.test(u);
     const base = new URL(`blog/${encodePath(slug)}`, location.origin + location.pathname);
-    const root = new URL('blog/', base.href.slice(0, base.href.lastIndexOf('/blog/') + 1)).href;
+    const site = base.href.slice(0, base.href.lastIndexOf('/blog/') + 1);
+    const root = new URL('blog/', site).href;
+    const resolve = (u) => new URL(u, /^(\.\/)?assets\//.test(u) ? site : base).href;
     doc.querySelectorAll('img[src]').forEach((n) => {
       const src = n.getAttribute('src');
-      if (relative(src)) n.setAttribute('src', new URL(src, base).href);
+      if (relative(src)) n.setAttribute('src', resolve(src));
     });
     doc.querySelectorAll('a[href]').forEach((n) => {
       const href = n.getAttribute('href');
       if (!relative(href)) return;
-      const url = new URL(href, base).href;
+      const url = resolve(href);
       const post = url.startsWith(root) && url.slice(root.length).match(/^(.+)\.md$/i);
       n.setAttribute('href', post ? `#/writing/${encodeURIComponent(decodeURIComponent(post[1]))}` : url);
     });
