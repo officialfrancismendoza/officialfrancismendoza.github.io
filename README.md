@@ -65,7 +65,11 @@ Preview locally:
 
 Each build also writes page titles, descriptions, canonical URLs, social-card and Schema.org metadata, `sitemap.xml`, `feed.xml` (RSS) and `robots.txt`. Crawler rules are in `scripts/robots.txt`; they express preferences and do not restrict access. Files in an optional `static/` folder are copied to the site root, for example a search-engine verification file.
 
+## Analytics
+
+Off until a GA4 measurement ID is set in `site.config.json`, and then only for visitors who accept. Setup, events, campaign links and reports: [docs/analytics.md](docs/analytics.md).
+
 ## Addresses
 
-`/`, `/signals/`, `/works/`, `/writing/`, `/writing/<file-name>/`, `/media/`, `/cv/`, `/about/`.
+`/`, `/signals/`, `/works/`, `/writing/`, `/writing/<file-name>/`, `/media/`, `/cv/`, `/about/`, `/privacy/`.
 Renaming or moving a post changes its address. Older `#/...` links, including `#/blog/...`, redirect to the new pages.

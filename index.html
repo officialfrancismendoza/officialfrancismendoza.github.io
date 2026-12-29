@@ -255,15 +255,50 @@
       </div>
     </section>
 
+    <!-- ============ PRIVACY ============ -->
+    <section class="view" id="view-privacy" data-view="privacy">
+      <p class="eyebrow">File 007 · Handling instructions</p>
+      <h1 data-seal>Privacy</h1>
+      <div class="prose">
+        <p><strong id="analytics-status"></strong></p>
+        <button type="button" data-analytics-settings hidden>Analytics settings</button>
+
+        <h2>If you accept analytics</h2>
+        <p>This site uses Google Analytics to learn how many people visit, how they found the site and what they read. Google receives:</p>
+        <ul>
+          <li>the pages you open, when, and how far you read an article;</li>
+          <li>which links and buttons you use on this site;</li>
+          <li>the page or campaign link that brought you here;</li>
+          <li>your browser, language, device type and approximate location, such as your city.</li>
+        </ul>
+        <p>Google works out the location from your IP address, which its servers receive with every request. Google says it discards the address after use. It is not shown in the reports.</p>
+        <p>Two cookies, <code>_ga</code> and <code>_ga_</code> followed by an ID, tell a returning browser from a new one. They last up to 13 months.</p>
+
+        <h2>If you decline, or do nothing</h2>
+        <p>No Google Analytics script is loaded and nothing is sent to it. Everything on the site still works. Your answer is kept in your browser for a year so you are not asked on every page. If you arrive through an old-style link, the name of the site you came from is held only until the next page opens. If your browser sends Global Privacy Control or Do Not Track, that counts as declining.</p>
+        <p>You can change your mind at any time with “Analytics settings” at the bottom of any page. Declining also deletes the analytics cookies.</p>
+
+        <h2>What is never done</h2>
+        <p>There is no advertising, ad personalization, browser fingerprinting or sale of data. This site’s code never adds your name, email address or IP address to analytics data, and it removes everything after the “?” in web addresses except campaign labels.</p>
+
+        <h2>Other services</h2>
+        <p>These work without analytics, and each receives your IP address as any web server does: GitHub Pages hosts the site, Google Fonts supplies the typeface, and YouTube supplies the video thumbnails on the Media page. Links to other sites are covered by those sites’ own policies.</p>
+
+        <h2>Questions</h2>
+        <p>Use the <a href="/about/#contact">contact details</a> on the About page. Google explains its own handling in <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from sites that use its services</a>.</p>
+      </div>
+    </section>
+
   </main>
 
   <footer class="wrap">
-    <span>© <span id="year">2026</span> Francis Mendoza</span>
+    <span>© <span id="year">2026</span> Francis Mendoza · <a href="/privacy/">Privacy</a><button type="button" class="plain" data-analytics-settings hidden>Analytics settings</button></span>
     <ul class="channels" data-links></ul>
     <span class="digest" title="SHA-256 of the plaintext on this page">SHA-256 <code id="digest">—</code></span>
   </footer>
 
   <script src="/assets/js/decrypt.js"></script>
   <script src="/assets/js/app.js"></script>
+  <!-- analytics -->
 </body>
 </html>

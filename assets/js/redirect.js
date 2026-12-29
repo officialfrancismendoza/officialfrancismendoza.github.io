@@ -25,9 +25,33 @@
       default: return '/';
     }
   }
-  function follow() {
-    if (location.hash.startsWith('#/')) location.replace(target(location.hash));
+  // Campaign parameters survive, whether written before the # or after it. Others are dropped.
+  function campaign(late) {
+    const kept = new URLSearchParams();
+    [new URLSearchParams(location.search), new URLSearchParams(late)].forEach((given) => {
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach((k) => { if (given.get(k)) kept.set(k, given.get(k)); });
+    });
+    return kept.size ? `?${kept}` : '';
   }
+  function follow() {
+    if (!location.hash.startsWith('#/')) return;
+    const [hash, late] = location.hash.split('?');
+    const [path, anchor] = target(hash).split('#');
+    const query = campaign(late);
+    // Same page, other section: nothing reloads, so the referrer is not lost.
+    const reloads = !anchor || path !== location.pathname || query !== location.search;
+    try {
+      if (reloads && document.referrer && new URL(document.referrer).origin !== location.origin) sessionStorage.setItem('referrer', new URL(document.referrer).origin);
+    } catch (e) { /* storage blocked */ }
+    location.replace(path + query + (anchor ? `#${anchor}` : ''));
+  }
+  // The redirect would otherwise look like the referrer. Handed over once, then deleted.
+  try {
+    if (!location.hash.startsWith('#/')) {
+      window.landingReferrer = sessionStorage.getItem('referrer') || '';
+      sessionStorage.removeItem('referrer');
+    }
+  } catch (e) { /* storage blocked */ }
   addEventListener('hashchange', follow);
   follow();
 })();
