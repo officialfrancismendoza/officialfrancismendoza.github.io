@@ -35,11 +35,19 @@ As I got older and got more life experience, I revised my belief: I then pivoted
 
 I then made a guiding heuristic: Shift the state space leftward. What should be previously thought "impossible" becomes "improbable", "improbable" becomes "possible", and "possible" becomes "probable". 
 
+![An ontology of futures by goal fit and attainability](assets/diagrams/future-ontology.svg)
+
+*Figure 2. A qualitative ontology of futures, separating desirability from attainability. The guiding heuristic is to shift desirable futures leftward.*
+
 ![Expanding the attainable state space](assets/diagrams/attainable-state-space.svg)
 
-*Figure 2. Increasing capabilities and leverage can make previously remote outcomes more attainable. Conceptual, not quantitative.*
+*Figure 3. Increasing capabilities and leverage can make previously remote outcomes more attainable. Conceptual, not quantitative.*
 
 This happens in a bifurcated way: through new capabilities and superior strategy that unlock options that weren't possible before (what you can control). And also due to macro forces beyond your control (war, economic and policy shifts, etc.) that change the conditions of the game (where you can have increasing influence over, but ultimately never deterministic nor direct control).
+
+![Individual agency and external forces reshape the attainable state space](assets/diagrams/external-forces-state-space.svg)
+
+*Figure 4. Individual capabilities and external forces jointly reshape what is attainable, potentially in either direction.*
 
 ## Updating My Mental Model (Again): Clearly-Defined Life Goals, Loosely-Defined Ends
 Currently, I still believe in the above, but with slight modifications: I believe in a relatively stable set of "life goals". This is different than a specific future, because one eliminates the emotional attachment to a particular "world state" and moreso the *conditions* of viable ones. While also, critically, leaving room in the state space for "margin of error": to hedge against entropy of the world and one's own mistakes, while also accomodating possible versions of futures that technically fulfill the goal, that you couldn't even anticipate before.
@@ -50,7 +58,7 @@ Because you have no attachment to the means, you can evaluate them objectively o
 
 ![Multiple flexible trajectories toward a region of desirable futures](assets/diagrams/flexible-trajectories.svg)
 
-*Figure 3. Commitment to goals without commitment to a singular trajectory or end state.*
+*Figure 5. Commitment to goals without commitment to a singular trajectory or end state.*
 
 ## Why Life Is NOT A Deterministic Engineering Problem
 As I updated my mental model through the years, you'll notice that emphasis on determinism gradually eroded to a more probabilistic set of possibilities. 
@@ -63,6 +71,10 @@ But ultimately, no, you cannot expect that all of these things somehow lead to a
 
 You have and will always be constrained with imperfect information. The actions of other people and their fundamental incentives. With macro-forces firmly within the "impossible" or even "improbable" subset of state space. And even with your own irrationality (because, we are human after all).
 
+![A Markov chain of hypothetical career outcomes](assets/diagrams/career-markov-chain.svg)
+
+*Figure 6. A simplified Markov chain illustrating alternative career states, with illustrative rather than empirical transition probabilities.*
+
 You cannot advance-plan everything in your life. The system is by no means static, and its rules especially by no means fixed.
 
 But despite everything, victory is still possible for you. How, exactly?
@@ -72,6 +84,10 @@ And herein lies the beauty of life. We, as sovereign individuals, get to decide 
 
 After a common set of goals, the individual's unique desires (an amalgamation shaped by their unmet psychological needs, life experiences, value system, environment and society, etc.) then becomes more nuanced, with extreme variance. It could be anything from being the head of state of a superpower, to having a certain number of followers on a social network, to psychological self-actualization of a value system or drawing closer to a deity.
 
+![An ontology of shared and individualized life goals with contrasting value priorities](assets/diagrams/life-goals-ontology.svg)
+
+*Figure 7. Widely shared human goals form the center; increasingly individualized aspirations reflect different priorities, not a hierarchy of worth.*
+
 I used to believe that an "optimal future" is getting to the desired end state as fast and as efficiently as possible. I still believe in part of that: there are objective, performance-based goals that can be measured with specified rules per unit of time.
 
 However, I am now not as strict in my interpretation of what "winning" is; specifically within the holistic nature of life as a whole, not its sub-games (like generating wealth, etc.). Some of the best experiences that have happened to me; from rigorous testing to eventual radically profound alteration of my value system, to meeting certain people whom I dearly care about, to once-in-a-lifetime experiences that will pay memory dividends for the rest of my life... were **never** in the original state space of what I considered "optimal". Some experiences I would never wish to repeat again, but played an instrumental role in deeply shaping the person I am today, which in retrospect I would never give up.
@@ -80,7 +96,7 @@ As a matter of fact, the most profound life-changing experiences for me, both go
 
 ![The evolving objective function of life](assets/diagrams/evolving-objective-function.svg)
 
-*Figure 4. Life does not merely change our probability of winning. It changes our definition of winning.*
+*Figure 8. Life does not merely change our probability of winning. It changes our definition of winning.*
 
 Which is why, perhaps we need not be so arrogant in proclaiming one particular future is "right" while the others are all "wrong". Life, perhaps, must be embraced fully and totally: in all of its madness and absurdity, creating one's own unique meaning for it, and committing not necessarily to a particular future or world state, but to the journey in which one can say they *not only won*, **but also lived**.
 
