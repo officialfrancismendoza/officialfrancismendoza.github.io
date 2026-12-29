@@ -1,9 +1,13 @@
 (function () {
   'use strict';
   const $ = (s) => document.querySelector(s);
-  const TABS = ['blog', 'research', 'projects', 'media', 'cv', 'about', 'links'];
+  const TABS = ['home', 'signals', 'works', 'writing', 'media', 'cv', 'about'];
+  const TITLES = { signals: 'Signals', works: 'Works', writing: 'Writing', media: 'Media', cv: 'CV', about: 'About' };
   const TITLE = 'Francis Mendoza';
+  const HOME_TITLE = `${TITLE} · Cryptographic Software Engineer`;
   const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const external = (url) => `href="${escapeHtml(url)}"${url.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener"'}`;
+  const evidence = (links) => (links || []).map((l) => `<a ${external(l.url)}>${escapeHtml(l.label)} ↗</a>`).join('');
 
   /* ---------- Markdown ---------- */
   const encodePath = (p) => p.split('/').map(encodeURIComponent).join('/');
@@ -28,7 +32,7 @@
       if (!relative(href)) return;
       const url = new URL(href, base).href;
       const post = url.startsWith(root) && url.slice(root.length).match(/^(.+)\.md$/i);
-      n.setAttribute('href', post ? `#/blog/${encodeURIComponent(decodeURIComponent(post[1]))}` : url);
+      n.setAttribute('href', post ? `#/writing/${encodeURIComponent(decodeURIComponent(post[1]))}` : url);
     });
     // Seal leaf blocks only, so sealed elements never nest. Code stays readable.
     doc.querySelectorAll('h1, h2, h3, h4, h5, h6, p, li, th, td').forEach((n) => {
@@ -67,20 +71,21 @@
         c.split('/').forEach((_, i, parts) => names.add(parts.slice(0, i + 1).join('/')));
       });
       const order = (n) => { const i = defined.findIndex((c) => c.name === n.split('/')[0]); return i < 0 ? defined.length : i; };
-      const chip = (name, label, count) => `<a href="#/blog/${name ? `topic:${encodeURIComponent(name)}` : ''}"${name === topic ? ' aria-current="true"' : ''}>${escapeHtml(label)} <span>${count}</span></a>`;
+      const chip = (name, label, count) => `<a href="#/writing/${name ? `topic:${encodeURIComponent(name)}` : ''}"${name === topic ? ' aria-current="true"' : ''}>${escapeHtml(label)} <span>${count}</span></a>`;
       $('#topics').innerHTML = chip('', 'All', posts.length) + [...names]
         .sort((a, b) => order(a) - order(b) || a.localeCompare(b))
+        .filter((n) => posts.some((p) => inTopic(p, n)))
         .map((n) => chip(n, n.split('/').join(' / '), posts.filter((p) => inTopic(p, n)).length)).join('');
       const note = defined.find((c) => c.name === topic)?.description;
       $('#topic-note').textContent = note || '';
       $('#topic-note').hidden = !note;
       const shown = topic ? posts.filter((p) => inTopic(p, topic)) : posts;
       el.innerHTML = shown.map((p) => `
-        <li><a href="#/blog/${encodeURIComponent(p.slug)}" data-group aria-label="${escapeHtml(p.title)}. ${escapeHtml(p.summary)}">
+        <li><a href="#/writing/${encodeURIComponent(p.slug)}" data-group aria-label="${escapeHtml(p.title)}. ${escapeHtml(p.summary)}">
           <p class="meta"><span>${escapeHtml(p.date)}</span><span>${escapeHtml([...(p.categories || []), ...(p.tags || []).map((t) => `#${t}`)].join(' · '))}</span></p>
           <h3 data-seal>${escapeHtml(p.title)}</h3>
           <p data-seal>${escapeHtml(p.summary)}</p>
-        </a></li>`).join('') || '<li class="muted">No dispatches filed here yet.</li>';
+        </a></li>`).join('') || '<li class="muted">Nothing filed here yet.</li>';
       listedTopic = topic;
       Seal.scan(el);
     } catch (e) {
@@ -100,52 +105,178 @@
       if (!res.ok) throw new Error(res.status);
       const body = renderMarkdown(await res.text(), slug);
       if (mine !== request) return;
-      el.innerHTML = `<a class="back" href="#/blog">← All dispatches</a>
+      el.innerHTML = `<a class="back" href="#/writing">← All writing</a>
         <p class="eyebrow">${escapeHtml([post.date, ...(post.categories || []), ...(post.tags || []).map((t) => `#${t}`)].join(' · '))}</p>
         <h1 data-seal>${escapeHtml(post.title)}</h1>
         ${body}`;
       document.title = `${post.title} · ${TITLE}`;
       Seal.scan(el);
-      // The headline decrypts on arrival; the body decrypts as you hover over it.
-      setTimeout(() => el.querySelector('h1')?.click(), 250);
     } catch (e) {
       if (mine !== request) return;
-      el.innerHTML = '<a class="back" href="#/blog">← All dispatches</a><p>File not found.</p>';
+      el.innerHTML = '<a class="back" href="#/writing">← All writing</a><p>File not found.</p>';
     }
     digest();
   }
 
+  /* ---------- signals, works, home ---------- */
+  const signals = [...(window.SIGNALS || [])].sort((a, b) =>
+    String(b.date).localeCompare(String(a.date)) || (a.order ?? 0) - (b.order ?? 0));
+  const works = [...(window.WORKS || [])].sort((a, b) => (b.year || 0) - (a.year || 0));
+  const FILTERS = [['all', 'All'], ['research', 'Research'], ['engineering', 'Engineering'], ['open-source', 'Open Source'], ['ventures', 'Ventures']];
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const yearOf = (d) => String(d).slice(0, 4);
+  const monthOf = (d) => MONTHS[Number(String(d).slice(5, 7)) - 1] || '';
+
+  function signalHtml(s) {
+    const meta = [monthOf(s.date), s.category, s.organization].filter(Boolean).join(' · ');
+    const work = works.find((w) => w.id === s.work);
+    const links = evidence(s.artifacts) + evidence(s.verification)
+      + (work ? `<a href="#/works/${encodeURIComponent(work.id)}">Related work →</a>` : '');
+    return `<li class="signal" id="signal-${escapeHtml(s.id)}" data-group>
+      <p class="meta">${escapeHtml(meta)}</p>
+      <h3><a class="permalink" href="#/signals/${encodeURIComponent(s.id)}" data-seal>${escapeHtml(s.title)}</a></h3>
+      ${s.description ? `<p data-seal>${escapeHtml(s.description)}</p>` : ''}
+      ${s.outcome ? `<p class="outcome" data-seal>${escapeHtml(s.outcome)}</p>` : ''}
+      ${links ? `<p class="evidence">${links}</p>` : ''}
+    </li>`;
+  }
+
+  function renderTimeline() {
+    const years = [...new Set(signals.map((s) => yearOf(s.date)))];
+    $('#timeline').innerHTML = years.map((y) => `
+      <section class="year" aria-labelledby="y${y}">
+        <h2 id="y${y}">${y}</h2>
+        <ol>${signals.filter((s) => yearOf(s.date) === y).map(signalHtml).join('')}</ol>
+      </section>`).join('');
+  }
+
+  function workHtml(w) {
+    const where = [w.venue, w.organization].filter(Boolean).join(' · ') || (w.types || []).join(' · ');
+    const detail = ['problem', 'contribution', 'approach', 'outcome'].filter((k) => w[k])
+      .map((k) => `<dt>${k}</dt><dd data-seal>${escapeHtml(w[k])}</dd>`).join('');
+    return `<article class="work" id="work-${escapeHtml(w.id)}" data-types="${escapeHtml((w.types || []).join(' '))}" data-group>
+      <p class="meta"><span>${escapeHtml(where)}</span><span>${escapeHtml(w.period || w.year || '')}</span></p>
+      <h3><a class="permalink" href="#/works/${encodeURIComponent(w.id)}" data-seal>${escapeHtml(w.title)}</a></h3>
+      ${w.authors ? `<p class="authors" data-seal>${escapeHtml(w.authors)}</p>` : ''}
+      ${w.summary ? `<p data-seal>${escapeHtml(w.summary)}</p>` : ''}
+      ${detail ? `<dl class="facts">${detail}</dl>` : ''}
+      ${w.note || w.stack?.length ? `<p class="tags">${escapeHtml([w.note, ...(w.stack || [])].filter(Boolean).join(' · '))}</p>` : ''}
+      ${w.links?.length ? `<p class="evidence">${evidence(w.links)}</p>` : ''}
+    </article>`;
+  }
+
+  function filterWorks(filter) {
+    $('#filters').innerHTML = FILTERS.map(([id, label]) =>
+      `<a href="#/works${id === 'all' ? '' : `/${id}`}"${id === filter ? ' aria-current="true"' : ''}>${label}</a>`).join('');
+    let shown = 0;
+    document.querySelectorAll('.work').forEach((el) => {
+      el.hidden = filter !== 'all' && !el.dataset.types.split(' ').includes(filter);
+      if (!el.hidden) shown++;
+    });
+    $('#works-empty').hidden = shown > 0;
+  }
+
+  const row = (when, href, title, sub) => `<li data-group><span class="when">${escapeHtml(when)}</span>
+    <div><a href="${href}" data-seal>${escapeHtml(title)}</a>${sub ? `<p data-seal>${escapeHtml(sub)}</p>` : ''}</div></li>`;
+
+  function renderHome() {
+    $('#home-signals').innerHTML = signals.filter((s) => s.featured).slice(0, 5)
+      .map((s) => row(yearOf(s.date), `#/signals/${encodeURIComponent(s.id)}`, s.title, s.organization)).join('');
+    $('#home-works').innerHTML = works.filter((w) => w.featured)
+      .map((w) => row(w.period || w.year || '', `#/works/${encodeURIComponent(w.id)}`, w.title, w.venue || w.organization)).join('');
+
+    const media = window.MEDIA || {};
+    const list = (items) => items.map(([label, href]) => `<a ${href.startsWith('#') ? `href="${href}"` : external(href)}>${escapeHtml(label)}</a>`).join(' · ');
+    const groups = [
+      ['Publications', works.filter((w) => w.venue).map((w) => [`${w.venue.match(/\(([^)]+)\)$/)?.[1] || w.venue} ${w.year}`, `#/works/${encodeURIComponent(w.id)}`])],
+      ['Conference talks', signals.filter((s) => s.category === 'Public Speaking').map((s) => [s.organization || s.title, `#/signals/${encodeURIComponent(s.id)}`])],
+      ['Media coverage', (media.articles || []).map((a) => [a.source, a.url])],
+    ];
+    $('#validation').innerHTML = groups.filter(([, items]) => items.length)
+      .map(([term, items]) => `<dt>${term}</dt><dd>${list(items)}</dd>`).join('');
+
+    // Posts tagged "meta" are about the site itself and stay off the homepage.
+    loadPosts().then((posts) => {
+      const recent = posts.filter((p) => !(p.tags || []).includes('meta')).slice(0, 3);
+      $('#home-writing-block').hidden = !recent.length;
+      $('#home-writing').innerHTML = recent.map((p) => row(p.date, `#/writing/${encodeURIComponent(p.slug)}`, p.title, p.summary)).join('');
+      Seal.scan($('#home-writing'));
+      digest();
+    }).catch(() => {});
+  }
+
   /* ---------- routing ---------- */
+  // Addresses from the earlier site keep working.
+  function modern(path) {
+    const [head, ...rest] = path.split('/');
+    if (head === 'blog') return ['writing', ...rest].join('/');
+    if (head === 'research') return 'works/research';
+    if (head === 'projects') return 'works';
+    if (head === 'links') return 'about/contact';
+    return path;
+  }
+
+  function show(target) {
+    if (!target) return;
+    target.classList.add('target');
+    // Wait for layout (and web fonts) before scrolling.
+    (document.fonts?.ready || Promise.resolve()).then(() => requestAnimationFrame(() => target.scrollIntoView({ block: 'start' })));
+  }
+
   function route() {
     // Plain anchors such as the skip link are not routes.
     if (location.hash && !location.hash.startsWith('#/')) return;
-    let [tab, slug] = location.hash.slice(2).split('/');
-    if (!TABS.includes(tab)) tab = 'blog';
+    let path = location.hash.slice(2);
+    if (path !== modern(path)) {
+      path = modern(path);
+      history.replaceState(null, '', `#/${path}`);
+    }
+    let [tab, slug = ''] = path.split('/');
+    if (!TABS.includes(tab)) { tab = 'home'; slug = ''; }
+    try { slug = decodeURIComponent(slug); } catch (e) { slug = ''; }
     request++;
     document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.dataset.view === tab));
     document.querySelectorAll('[data-tab]').forEach((a) => {
       if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
-    document.title = tab === 'blog' ? `${TITLE} · Cryptographic Software Engineer`
-      : `${{ research: 'Research', projects: 'Projects', media: 'Media', cv: 'CV', about: 'About Me', links: 'Links' }[tab]} · ${TITLE}`;
-    const topic = slug?.startsWith('topic:') ? decodeURIComponent(slug.slice(6)) : '';
-    const reading = tab === 'blog' && !!slug && !slug.startsWith('topic:');
+    document.querySelectorAll('.target').forEach((n) => n.classList.remove('target'));
+    document.title = TITLES[tab] ? `${TITLES[tab]} · ${TITLE}` : HOME_TITLE;
+    scrollTo(0, 0);
+
+    const topic = slug.startsWith('topic:') ? slug.slice(6) : '';
+    const reading = tab === 'writing' && !!slug && !topic;
     $('#blog-index').hidden = reading;
     $('#post').hidden = !reading;
-    if (reading) renderPost(decodeURIComponent(slug));
-    else if (tab === 'blog') renderList(topic).then(digest);
-    scrollTo(0, 0);
+    if (reading) renderPost(slug);
+    else if (tab === 'writing') renderList(topic).then(digest);
+
+    if (tab === 'works') {
+      const isFilter = FILTERS.some(([id]) => id === slug);
+      filterWorks(isFilter ? slug : 'all');
+      const work = !isFilter && works.find((w) => w.id === slug);
+      if (work) { document.title = `${work.title} · ${TITLE}`; show(document.getElementById(`work-${slug}`)); }
+    }
+    if (tab === 'signals') {
+      const signal = signals.find((s) => s.id === slug);
+      if (signal) { document.title = `${signal.title} · ${TITLE}`; show(document.getElementById(`signal-${slug}`)); }
+    }
+    if (tab === 'about' && slug === 'contact') show($('#contact'));
     digest();
   }
 
   /* ---------- footer: real SHA-256 of the visible plaintext ---------- */
+  // Reads the plaintext copy of sealed elements, so sealing does not change the digest.
+  function plainText(node) {
+    if (node.nodeType === 3) return node.data;
+    if (node.nodeType !== 1 || node.hidden) return '';
+    const copy = node.querySelector(':scope > .sr-only');
+    if (copy) return copy.textContent;
+    return [...node.childNodes].map(plainText).join('');
+  }
   async function digest() {
     if (!window.crypto?.subtle) return;
-    const view = $('.view.active');
-    const text = [...view.querySelectorAll('h1, h3, p, li')]
-      .filter((n) => !n.closest('[hidden]'))
-      .map((n) => (n.querySelector('.sr-only') || n).textContent).join('\n');
+    const text = plainText($('.view.active')).replace(/\s+/g, ' ').trim();
     const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
     $('#digest').textContent = [...new Uint8Array(hash)].slice(0, 12).map((b) => b.toString(16).padStart(2, '0')).join('') + '…';
   }
@@ -189,11 +320,14 @@
 
   /* ---------- wiring ---------- */
   const toggle = $('#toggle');
-  const syncToggle = () => {
-    toggle.textContent = Seal.isAllOpen() ? 'Reseal' : 'Decrypt all';
-    toggle.setAttribute('aria-pressed', Seal.isAllOpen());
-  };
-  toggle.addEventListener('click', () => { Seal.setAll(!Seal.isAllOpen()); syncToggle(); });
+  toggle.addEventListener('click', () => {
+    Seal.setSealed(!Seal.isSealed());
+    const on = Seal.isSealed();
+    toggle.textContent = on ? 'Decrypt' : 'Reseal';
+    toggle.classList.toggle('is-sealed', on);
+    toggle.title = on ? 'Restore all plaintext' : 'Scramble the text on this site; hover to decrypt';
+    $('#seal-status').textContent = on ? 'Text sealed. Hover or focus to decrypt, or use the Decrypt button.' : 'All text restored.';
+  });
   $('#print').addEventListener('click', () => print());
   $('.skip').addEventListener('click', (e) => { e.preventDefault(); $('#main').focus(); });
 
@@ -205,22 +339,13 @@
   });
   $('#year').textContent = new Date().getFullYear();
 
-  $('#link-list').innerHTML = (window.LINKS || []).map(({ label, url, note }) => {
-    const inner = `<span class="name">${escapeHtml(label)}</span><span data-seal>${escapeHtml(note || '')}</span><span class="state">${url ? '↗' : 'pending'}</span>`;
-    return url
-      ? `<li><a class="card" data-group href="${escapeHtml(url)}" target="_blank" rel="noopener me">${inner}</a></li>`
-      : `<li><div class="card empty" data-group tabindex="0">${inner}</div></li>`;
-  }).join('');
+  const links = (window.LINKS || []).filter((l) => l.url);
+  $('#link-list').innerHTML = links.map((l) =>
+    `<li><a ${external(l.url)}>${escapeHtml(l.label)}</a><span>${escapeHtml(l.note || '')}</span></li>`).join('');
+  document.querySelectorAll('[data-links]').forEach((el) => {
+    el.innerHTML = links.map((l) => `<li><a ${external(l.url)}>${escapeHtml(l.label)}</a></li>`).join('');
+  });
 
-  const external = (url) => `href="${escapeHtml(url)}" target="_blank" rel="noopener"`;
-  $('#paper-list').innerHTML = (window.PAPERS || []).map((p) => `
-    <li class="card" data-group tabindex="0">
-      <p class="meta"><span>${escapeHtml(p.venue || '')}</span><span>${escapeHtml(p.year || '')}</span></p>
-      <h3 data-seal>${escapeHtml(p.title)}</h3>
-      ${p.authors ? `<p data-seal>${escapeHtml(p.authors)}</p>` : ''}
-      ${p.note ? `<p class="tags">${escapeHtml(p.note)}</p>` : ''}
-      ${(p.links || []).map((l) => `<a class="more" ${external(l.url)}>${escapeHtml(l.label)} ↗</a>`).join('')}
-    </li>`).join('');
   const media = window.MEDIA || {};
   $('#video-list').innerHTML = (media.videos || []).map((v) => {
     const id = v.url.match(/(?:v=|youtu\.be\/)([\w-]{11})/)?.[1];
@@ -234,9 +359,11 @@
       <p class="meta"><span>${escapeHtml(a.source)}</span><span>${escapeHtml(a.date || '')} ↗</span></p>
       <h3 data-seal>${escapeHtml(a.title)}</h3></a></li>`).join('');
 
+  renderTimeline();
+  $('#work-list').innerHTML = works.map(workHtml).join('');
+  renderHome();
   field();
   Seal.scan(document);
-  syncToggle();
   addEventListener('hashchange', route);
   route();
 })();

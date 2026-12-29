@@ -4,7 +4,7 @@ category: Cryptography
 tags: meta, web
 ---
 
-Much of this site arrives scrambled and resolves when you hover over it. It looks like decryption. It is not.
+Press *Reseal* and this site scrambles its text, which resolves again when you hover over it. It looks like decryption. It is not.
 
 ## What actually happens
 

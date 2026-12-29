@@ -1,4 +1,5 @@
-/* Sealed text: scrambles [data-seal] elements and decrypts them on hover, tap or focus.
+/* Sealed text: pages load as plaintext. When the visitor reseals, [data-seal] elements are
+   scrambled and decrypt on hover, tap or focus.
    This is a visual effect, not encryption; the plaintext is in the page source. */
 (function () {
   'use strict';
@@ -9,8 +10,8 @@
   // Only letters and digits change, so line wrapping is identical in a monospace face.
   const scramble = (s) => s.replace(/[A-Za-z0-9]/g, glyph);
 
-  let openAll = false;
-  try { openAll = localStorage.getItem('decrypt-all') === '1'; } catch (e) {}
+  // Never persisted: every page load starts readable.
+  let sealed = false;
 
   function prepare(el) {
     if (items.has(el)) return;
@@ -27,7 +28,6 @@
     const item = { nodes, root, plain, length: nodes.reduce((n, x) => n + x.text.length, 0), open: false, frame: 0 };
     items.set(el, item);
     ['pointerenter', 'click', 'focusin'].forEach((type) => el.addEventListener(type, () => open(el)));
-    if (openAll) reveal(el); else seal(el);
   }
 
   function seal(el) {
@@ -72,10 +72,21 @@
     })(start);
   }
 
+  // Cards that are not links need to be focusable only while there is something to decrypt.
+  function focusable(group) {
+    if (group.matches('a[href]')) return;
+    if (sealed) group.tabIndex = 0; else group.removeAttribute('tabindex');
+  }
+
+  function sealWithin(scope) {
+    scope.querySelectorAll('[data-seal]').forEach((el) => { prepare(el); seal(el); });
+  }
+
   function scan(scope) {
-    scope.querySelectorAll('[data-seal]').forEach(prepare);
+    if (sealed) sealWithin(scope);
     // Hovering or focusing a whole card opens everything inside it.
     scope.querySelectorAll('[data-group]').forEach((group) => {
+      focusable(group);
       if (group.dataset.bound) return;
       group.dataset.bound = '1';
       const all = () => group.querySelectorAll('[data-seal]').forEach(open);
@@ -84,13 +95,11 @@
     });
   }
 
-  function setAll(value) {
-    openAll = value;
-    try { localStorage.setItem('decrypt-all', value ? '1' : '0'); } catch (e) {}
-    document.querySelectorAll('[data-seal]').forEach((el) => {
-      if (!items.has(el)) return;
-      if (value) open(el); else seal(el);
-    });
+  function setSealed(value) {
+    sealed = value;
+    if (sealed) sealWithin(document);
+    else document.querySelectorAll('[data-seal]').forEach((el) => { if (items.has(el)) reveal(el); });
+    document.querySelectorAll('[data-group]').forEach(focusable);
   }
 
   // Print plaintext, then reseal whatever was sealed before.
@@ -101,5 +110,5 @@
   });
   addEventListener('afterprint', () => { printed.forEach(seal); printed = []; });
 
-  window.Seal = { scan, setAll, isAllOpen: () => openAll };
+  window.Seal = { scan, setSealed, isSealed: () => sealed };
 })();

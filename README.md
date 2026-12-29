@@ -6,7 +6,7 @@ Personal site and blog. Plain HTML, CSS and JavaScript.
 
 In the repository on GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
-## Publish a post
+## Publish an article (Writing)
 
 Add a Markdown file to `blog/` and push (uploading through the GitHub website works too). That is all.
 
@@ -34,9 +34,26 @@ Give a post a topic in either way:
 
 New names appear automatically. `blog/categories.json` sets the order and descriptions.
 
-## Links, research and media
+## Add a signal
 
-Edit `assets/js/links.js`, `assets/js/research.js` and `assets/js/media.js`.
+Add one object to `assets/js/signals.js`; the fields are documented at the top of the file.
+The timeline, homepage (entries with `featured: true`, newest five) and deep link
+`#/signals/<id>` follow automatically. Only publish claims you can support.
+
+## Add a work
+
+Add one object to `assets/js/works.js`; missing fields are simply not shown.
+Set `types` for the filters and `featured: true` for the homepage. A signal points to it with `work: '<id>'`.
+
+## Links and media
+
+Edit `assets/js/links.js` (homepage, About and footer) and `assets/js/media.js`.
+
+## Routes
+
+`#/`, `#/signals`, `#/works`, `#/writing`, `#/media`, `#/cv`, `#/about`.
+Older addresses still work: `#/blog…` to Writing, `#/research` and `#/projects` to Works,
+`#/links` to the contact section of About. Posts still live in `blog/`.
 
 ## Preview locally
 
@@ -47,5 +64,6 @@ Then open http://localhost:8000.
 
 ## Sealed text
 
-Add `data-seal` to an element to scramble it until hovered. Add `data-group` to a card to open
-everything inside it at once. It is a visual effect only; do not put anything secret in the page.
+Pages load as plaintext. The Reseal button scrambles every element marked `data-seal`;
+add `data-group` to a container to decrypt everything inside it at once. It is a visual
+effect only; do not put anything secret in the page.
