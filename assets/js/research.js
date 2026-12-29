@@ -3,7 +3,7 @@
 window.PAPERS = [
   {
     title: 'Garrison: A Defensive Overlay Network for Critical SCADA Infrastructure Networks',
-    authors: '', // e.g. 'A. Author, F. Mendoza'
+    authors: 'Francis Mendoza, Edward Andert, Hokeun Kim', // e.g. 'A. Author, F. Mendoza'
     venue: 'IEEE International Conference on Blockchain and Cryptocurrency (ICBC)',
     year: 2025,
     note: '',
