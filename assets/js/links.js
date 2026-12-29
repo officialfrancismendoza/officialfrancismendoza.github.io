@@ -7,5 +7,5 @@ window.LINKS = [
   { label: 'Google Scholar', url: 'https://scholar.google.com/citations?user=oh-fcLIAAAAJ&hl=en', note: 'Publications and citations' },
   { label: 'ORCID',          url: 'https://orcid.org/0009-0005-6936-3285', note: 'Researcher identifier' },
   { label: 'X / Twitter',    url: 'https://x.com/fmendoz7', note: 'Short notes (not active currently)' },
-  { label: 'Email',          url: 'fmendoz7@asu.edu', note: 'Get in touch' },
+  { label: 'Email',          url: 'mailto:fmendoz7@asu.edu', note: 'Get in touch' },
 ];
