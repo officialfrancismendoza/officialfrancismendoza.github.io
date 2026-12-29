@@ -88,6 +88,23 @@ function validation(signals, works, media) {
   ].filter(([, items]) => items.length).map(([term, items]) => `<dt>${term}</dt><dd>${list(items)}</dd>`).join('');
 }
 
+/* ---------- media ---------- */
+// url is where the card leads. video (a separate demo) and thumbnail (a local picture) are optional.
+function videoCard(root, v) {
+  const id = (v.video || v.url).match(/(?:v=|youtu\.be\/)([\w-]{11})/)?.[1];
+  if (v.thumbnail && !existsSync(join(root, v.thumbnail))) console.warn(`::warning file=assets/js/media.js::Missing image: ${v.thumbnail}`);
+  const src = v.thumbnail ? `/${v.thumbnail.replace(/^\//, '')}` : id && `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+  const face = `${src ? `<img src="${esc(src)}" alt="" loading="lazy" width="480" height="360">` : ''}
+    <p class="meta"><span>${esc(v.source)}</span><span>▶ Video</span></p>
+    <h3 data-seal>${esc(v.title)}</h3>`;
+  if (!v.video) return `<li><a class="card video" data-group ${href(v.url)} aria-label="${esc(v.title)}, video, ${esc(v.source)}">${face}</a></li>`;
+  // Two destinations: the links sit side by side, since links cannot be nested.
+  return `<li><div class="card video" data-group>
+    <a class="face" ${href(v.url)} aria-label="${esc(v.title)}, ${esc(v.source)}, official project entry">${face}</a>
+    <p class="evidence">${evidence([{ label: 'Watch demo', url: v.video }, { label: 'Official project entry', url: v.url }])}</p>
+  </div></li>`;
+}
+
 /* ---------- writing ---------- */
 // A topic includes its subtopics: "Cryptography" matches "Cryptography/PQC".
 const inTopic = (post, topic) => post.categories.some((c) => c === topic || c.startsWith(`${topic}/`));
@@ -307,13 +324,7 @@ export function renderSite(root, posts) {
     works: () => fill(fill(views.works, 'filters', FILTERS.map(([id, label]) =>
       `<a href="/works/#${id}" data-filter="${id}"${id === 'all' ? ' aria-current="true"' : ''}>${label}</a>`).join('')), 'work-list', works.map(workHtml).join('')),
     writing: () => fill(fill(views.writing, 'topics', topicChips(posts, categories)), 'post-list', postList(posts)),
-    media: () => fill(fill(views.media, 'video-list', (media.videos || []).map((v) => {
-      const id = v.url.match(/(?:v=|youtu\.be\/)([\w-]{11})/)?.[1];
-      return `<li><a class="card video" data-group ${href(v.url)} aria-label="${esc(v.title)}, video, ${esc(v.source)}">
-        ${id ? `<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">` : ''}
-        <p class="meta"><span>${esc(v.source)}</span><span>▶ Video</span></p>
-        <h3 data-seal>${esc(v.title)}</h3></a></li>`;
-    }).join('')), 'article-list', (media.articles || []).map((a) => `
+    media: () => fill(fill(views.media, 'video-list', (media.videos || []).map((v) => videoCard(root, v)).join('')), 'article-list', (media.articles || []).map((a) => `
       <li><a data-group ${href(a.url)} aria-label="${esc(a.title)}, ${esc(a.source)}">
         <p class="meta"><span>${esc(a.source)}</span><span>${esc(a.date || '')} ↗</span></p>
         <h3 data-seal>${esc(a.title)}</h3></a></li>`).join('')),

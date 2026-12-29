@@ -51,7 +51,7 @@ Set `types` for the filters and `featured: true` for the homepage. A signal poin
 
 ## Links and media
 
-Edit `assets/js/links.js` (homepage, About and footer) and `assets/js/media.js`.
+Edit `assets/js/links.js` (homepage, About and footer) and `assets/js/media.js`. A video entry may also set `video` (a demo separate from its main `url`) and `thumbnail` (a local picture).
 
 ## How the site is built
 

@@ -97,7 +97,8 @@ h1.sealed, h3.sealed { color: #7b7f86; }
 .video { display: block; height: 100%; color: var(--text); }
 .video:hover { text-decoration: none; }
 .video img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 12px; filter: grayscale(1) brightness(.75); transition: filter .4s; }
-.video:hover img, .video:focus-visible img { filter: none; }
+.video:hover img, .video:focus-visible img, .video:focus-within img { filter: none; }
+.video .face { display: block; color: inherit; text-decoration: none; }
 
 .card, .post-list a {
   display: block; background: linear-gradient(160deg, var(--raised), var(--charcoal));
