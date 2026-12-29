@@ -64,7 +64,8 @@ button:hover { color: var(--accent); border-color: var(--accent); }
 @keyframes standby { 50% { opacity: 1; } }
 
 main { flex: 1; padding: 56px 0 80px; outline: none; }
-.js .view:not(.active) { display: none; }
+/* Controls that need JavaScript are hidden without it. */
+html:not(.js) #toggle, html:not(.js) #print, html:not(.js) .digest { display: none; }
 .view.active { animation: fade .35s ease both; }
 @keyframes fade { from { opacity: 0; transform: translateY(4px); } }
 
@@ -182,7 +183,7 @@ figcaption { font-size: 10px; letter-spacing: .24em; color: var(--muted); paddin
 .work h3 { margin: 4px 0 8px; }
 .work .authors { color: var(--muted); font-size: 13px; margin-bottom: 6px; }
 .work .facts { margin-top: 10px; }
-.target { background: rgb(179 166 132 / .09); box-shadow: -10px 0 0 rgb(179 166 132 / .09), 10px 0 0 rgb(179 166 132 / .09); }
+.signal:target, .work:target { background: rgb(179 166 132 / .09); box-shadow: -10px 0 0 rgb(179 166 132 / .09), 10px 0 0 rgb(179 166 132 / .09); }
 #contact { scroll-margin-top: 90px; }
 
 footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; border-top: 1px solid var(--line); padding: 20px 0 28px; font-size: 11px; color: var(--muted); }

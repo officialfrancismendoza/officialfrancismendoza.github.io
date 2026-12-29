@@ -1,6 +1,6 @@
 // SIGNALS: the single source for the timeline and the homepage. Add an object; no other edits needed.
 //
-//   id            unique, lowercase-with-dashes; becomes the link #/signals/<id>   (required)
+//   id            unique, lowercase-with-dashes; becomes /signals/#signal-<id> (required)
 //   date          'YYYY', 'YYYY-MM' or 'YYYY-MM-DD'                                (required)
 //   title         (required)
 //   category      Research, Engineering, Open Source, Entrepreneurship, Commercial Outcomes,

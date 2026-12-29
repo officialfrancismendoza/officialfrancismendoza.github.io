@@ -1,24 +1,20 @@
 <!DOCTYPE html>
+<!-- Source template, not a page: `node scripts/build-blog.mjs` writes the real pages to _site/. -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Francis Mendoza · Cryptographic Software Engineer</title>
-  <meta name="description" content="Francis Mendoza, cryptographic software engineer: post-quantum cryptography, confidential computing and distributed systems security. Publications, engineering work, talks and writing.">
   <meta name="theme-color" content="#0b0b0c">
-  <link rel="canonical" href="https://officialfrancismendoza.github.io/">
-  <meta property="og:type" content="profile">
-  <meta property="og:url" content="https://officialfrancismendoza.github.io/">
-  <meta property="og:title" content="Francis Mendoza · Cryptographic Software Engineer">
-  <meta property="og:description" content="Post-quantum cryptography, confidential computing and distributed systems security: publications, engineering work and talks.">
-  <meta property="og:image" content="https://officialfrancismendoza.github.io/assets/images/portrait.jpg">
-  <meta name="twitter:card" content="summary">
+  <!-- head -->
+  <!-- title, description, canonical and social metadata are generated per page by the build -->
+  <!-- /head -->
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0c'/%3E%3Crect x='3' y='3' width='26' height='26' fill='none' stroke='%23b3a684'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='13' text-anchor='middle' fill='%23b3a684'%3EFM%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&display=swap">
-  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/site.css">
   <script>document.documentElement.classList.add('js')</script>
+  <script src="/assets/js/redirect.js"></script>
 </head>
 <body>
   <canvas id="field" aria-hidden="true"></canvas>
@@ -28,15 +24,15 @@
 
   <header class="top">
     <div class="wrap top-row">
-      <a class="brand" href="#/"><span class="mark">FM</span><span>F. MENDOZA</span></a>
+      <a class="brand" href="/"><span class="mark">FM</span><span>F. MENDOZA</span></a>
       <nav aria-label="Primary">
-        <a href="#/" data-tab="home">Home</a>
-        <a href="#/signals" data-tab="signals">Signals</a>
-        <a href="#/works" data-tab="works">Works</a>
-        <a href="#/writing" data-tab="writing">Writing</a>
-        <a href="#/media" data-tab="media">Media</a>
-        <a href="#/cv" data-tab="cv">CV</a>
-        <a href="#/about" data-tab="about">About</a>
+        <a href="/" data-tab="home">Home</a>
+        <a href="/signals/" data-tab="signals">Signals</a>
+        <a href="/works/" data-tab="works">Works</a>
+        <a href="/writing/" data-tab="writing">Writing</a>
+        <a href="/media/" data-tab="media">Media</a>
+        <a href="/cv/" data-tab="cv">CV</a>
+        <a href="/about/" data-tab="about">About</a>
       </nav>
       <button id="toggle" type="button" title="Scramble the text on this site; hover to decrypt">Reseal</button>
       <span id="seal-status" class="sr-only" role="status"></span>
@@ -57,11 +53,11 @@
 
       <h2 class="rule">Selected signals</h2>
       <ol id="home-signals" class="brief"></ol>
-      <a class="all" href="#/signals">Full record →</a>
+      <a class="all" href="/signals/">Full record →</a>
 
       <h2 class="rule">Selected works</h2>
       <ul id="home-works" class="brief"></ul>
-      <a class="all" href="#/works">All works →</a>
+      <a class="all" href="/works/">All works →</a>
 
       <h2 class="rule">External validation</h2>
       <dl id="validation" class="facts"></dl>
@@ -69,10 +65,8 @@
       <div id="home-writing-block" hidden>
         <h2 class="rule">Recent writing</h2>
         <ul id="home-writing" class="brief"></ul>
-        <a class="all" href="#/writing">All writing →</a>
+        <a class="all" href="/writing/">All writing →</a>
       </div>
-
-      <noscript><p>This site needs JavaScript to list signals, works and writing. The CV and About sections are readable without it.</p></noscript>
     </section>
 
     <!-- ============ SIGNALS (edit assets/js/signals.js) ============ -->
@@ -100,9 +94,8 @@
         <p class="intro" data-seal>Technical articles and notes on cryptography and the systems underneath.</p>
         <nav id="topics" class="topics" aria-label="Topics"></nav>
         <p id="topic-note" class="muted" hidden></p>
-        <ol id="post-list" class="post-list"><li class="muted">Retrieving files…</li></ol>
+        <ol id="post-list" class="post-list"></ol>
       </div>
-      <article id="post" hidden></article>
     </section>
 
     <!-- ============ MEDIA (edit assets/js/media.js) ============ -->
@@ -248,7 +241,7 @@
       <h1 data-seal>About</h1>
       <div class="about">
         <figure class="portrait">
-          <img src="assets/images/portrait.jpg" width="568" height="671" alt="Portrait of Francis Mendoza" loading="lazy">
+          <img src="/assets/images/portrait.jpg" width="568" height="671" alt="Portrait of Francis Mendoza" loading="lazy">
           <figcaption>SUBJECT: MENDOZA, F.</figcaption>
         </figure>
         <div>
@@ -269,12 +262,7 @@
     <span class="digest" title="SHA-256 of the plaintext on this page">SHA-256 <code id="digest">—</code></span>
   </footer>
 
-  <script src="assets/js/vendor/marked.min.js"></script>
-  <script src="assets/js/links.js"></script>
-  <script src="assets/js/signals.js"></script>
-  <script src="assets/js/works.js"></script>
-  <script src="assets/js/media.js"></script>
-  <script src="assets/js/decrypt.js"></script>
-  <script src="assets/js/app.js"></script>
+  <script src="/assets/js/decrypt.js"></script>
+  <script src="/assets/js/app.js"></script>
 </body>
 </html>

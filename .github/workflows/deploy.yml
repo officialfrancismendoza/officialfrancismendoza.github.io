@@ -25,14 +25,14 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Build blog
+      - name: Build site
         run: node scripts/build-blog.mjs
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           name: github-pages
-          path: .
+          path: _site
           retention-days: 1
 
   deploy:

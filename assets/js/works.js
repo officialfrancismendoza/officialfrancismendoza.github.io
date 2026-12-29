@@ -1,6 +1,6 @@
 // WORKS: research and projects in one list. Add an object; empty or missing fields are not shown.
 //
-//   id          unique; becomes the link #/works/<id>                 (required)
+//   id          unique; becomes /works/#work-<id>                     (required)
 //   title       (required)
 //   types       any of: research, engineering, open-source, ventures  (required)
 //   year        sorts newest first; `period` overrides what is displayed
