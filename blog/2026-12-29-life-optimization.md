@@ -16,8 +16,8 @@ Life is a meta-game: the greatest in all the history of existence. Marked with s
 
 That said, why not make that one, beautiful run as optimal as possible?
 
-## My Naive, Flawed Mental Model: An Unmarred, Perfect Future 
-When I was young and naive (13 y/o), I used to believe in an optimal, perfect future. 
+## My Naïve , Flawed Mental Model: An Unmarred, Perfect Future 
+When I was young and naïve (13 y/o), I used to believe in an optimal, perfect future. 
 
 One where everything went exactly as I envisioned. Where everything from the type of future I wanted to live in, to the means to get there, was a singular, well-defined monolith that had no room for error. Because even as kid, I knew exactly what I wanted.
 
@@ -27,7 +27,7 @@ Not necessarily a perfect future devoid of problems (which is obviously an impos
 
 *Figure 1. The fragility of a deterministic conception of the future.*
 
-## The Fatal Flaw And The Death Of Naivety
+## The Fatal Flaw And The Death Of Naïveté 
 Fortunately, life quickly and brutally corrected my flawed mental model. Despite my efforts, I could influence, but never directly control, events dependent on the actions of other people. I got rejected from my dream college for undergrad. A girl I loved ultimately said "no" and walked away. And innumerable other smaller defeats and problems inbetween that all signalled the same lesson: individual capability is not necessarily the same as power.
 
 ## Updating My Mental Model: An Ontology Of Futures
@@ -52,7 +52,7 @@ Because you have no attachment to the means, you can evaluate them objectively o
 
 *Figure 3. Commitment to goals without commitment to a singular trajectory or end state.*
 
-## Why Life Is NOT An Engineering Problem
+## Why Life Is NOT A Deterministic Engineering Problem
 As I updated my mental model through the years, you'll notice that emphasis on determinism gradually eroded to a more probabilistic set of possibilities. 
 
 Yes, you can and should maximize the reach and depth of both your individual capabilities and the influence you have on others.
@@ -70,19 +70,19 @@ But despite everything, victory is still possible for you. How, exactly?
 ## What Is An "Optimal Future"? What IS "Winning"?
 And herein lies the beauty of life. We, as sovereign individuals, get to decide exactly what "winning" looks like. Many regular people share a set of common goals: beyond immediate survival needs, having enough wealth to live comfortably. Doing work they find value, joy, and fulfillment in. Finding a partner (and maybe even having a family) and community that they care deeply for. Living a life congruent to their value system.
 
-After a common set of goals, the individual's unique desires (an amalgamation shaped by their unmet psychological needs, life experiences, value system, environment and society, etc.) then becomes more nuanced, with extreme variance. It could be anything from being the head of state of a superpower, to having a certain number of followers on a social network, to being psychological self-actualization of a value system or drawing closer to a deity.
+After a common set of goals, the individual's unique desires (an amalgamation shaped by their unmet psychological needs, life experiences, value system, environment and society, etc.) then becomes more nuanced, with extreme variance. It could be anything from being the head of state of a superpower, to having a certain number of followers on a social network, to psychological self-actualization of a value system or drawing closer to a deity.
 
-I used to believe that an "optimal future" is getting to the desired end state as fast and as efficiently as possible. I still believe in part of that: there are objective, performance-based goals that can be measured with rules according to a unit of time.
+I used to believe that an "optimal future" is getting to the desired end state as fast and as efficiently as possible. I still believe in part of that: there are objective, performance-based goals that can be measured with specified rules per unit of time.
 
-However, I am now not as strict in my interpretation of what winning is. Some of the best experiences that have happened to me: from rigorous testing of to eventual radically profound alteration of my value system, to meeting certain people whom I dearly care about, to once-in-a-lifetime experiences that will pay memory dividends for the rest of my life... were never in the original state space of what I considered "optimal".
+However, I am now not as strict in my interpretation of what "winning" is; specifically within the holistic nature of life as a whole, not its sub-games (like generating wealth, etc.). Some of the best experiences that have happened to me; from rigorous testing to eventual radically profound alteration of my value system, to meeting certain people whom I dearly care about, to once-in-a-lifetime experiences that will pay memory dividends for the rest of my life... were **never** in the original state space of what I considered "optimal". Some experiences I would never wish to repeat again, but played an instrumental role in deeply shaping the person I am today, which in retrospect I would never give up.
 
-As a matter of fact, the most profound life-changing experiences, both good and bad, almost always came from outside that boundary.
+As a matter of fact, the most profound life-changing experiences for me, both good and bad, *almost always* came from outside that boundary.
 
 ![The evolving objective function of life](assets/diagrams/evolving-objective-function.svg)
 
 *Figure 4. Life does not merely change our probability of winning. It changes our definition of winning.*
 
-Which is why, perhaps we need not be so arrogant in proclaiming one future is "right" while the others are all "wrong". Life, perhaps, must be embraced fully and totally: in all of its madness and absurdity, creating one's own unique meaning for it, and committing not necessarily to a particular future or world state, but to the journey in which one can say they not only won, but also lived.
+Which is why, perhaps we need not be so arrogant in proclaiming one particular future is "right" while the others are all "wrong". Life, perhaps, must be embraced fully and totally: in all of its madness and absurdity, creating one's own unique meaning for it, and committing not necessarily to a particular future or world state, but to the journey in which one can say they *not only won*, **but also lived**.
 
 ![The Stages of Life by Caspar David Friedrich](assets/images/the-stages-of-life.jpeg)
 
