@@ -71,9 +71,9 @@ But ultimately, no, you cannot expect that all of these things somehow lead to a
 
 You have and will always be constrained with imperfect information. The actions of other people and their fundamental incentives. With macro-forces firmly within the "impossible" or even "improbable" subset of state space. And even with your own irrationality (because, we are human after all).
 
-![A Markov chain of hypothetical career outcomes](assets/diagrams/career-markov-chain.svg)
+![A Markov chain of hypothetical technical specializations](assets/diagrams/career-markov-chain.svg)
 
-*Figure 6. A simplified Markov chain illustrating alternative career states, with illustrative rather than empirical transition probabilities.*
+*Figure 6. A simplified Markov chain illustrating alternative fields of technical specialization under uncertainty, with illustrative rather than empirical transition probabilities.*
 
 You cannot advance-plan everything in your life. The system is by no means static, and its rules especially by no means fixed.
 
