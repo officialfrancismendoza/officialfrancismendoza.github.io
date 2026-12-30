@@ -205,12 +205,12 @@ The cost is that reported visits are lower than actual ones. Compare trends and 
 
 Analytics runs only on `officialfrancismendoza.com`, never on localhost or a copy. `www.` and the old `github.io` address redirect there.
 
-1. Use a browser with no ad blocker, Global Privacy Control or Do Not Track. A private window starts with no saved choice.
-2. In Analytics, open **Admin → Data display → DebugView** in one tab.
-3. In another, open `https://officialfrancismendoza.com/?ga_debug`. Before you answer, the browser's **Network** tab, filtered on `google`, should show only Google Fonts requests: nothing to `googletagmanager.com` or `google-analytics.com`.
-4. Press **Accept**. Within a minute DebugView shows `session_start`, `first_visit` and one `page_view`.
-5. `?ga_debug` covers that one page load. To follow clicks across pages, connect with [tagassistant.google.com](https://tagassistant.google.com) instead.
-6. Try these, and expect one event each:
+1. Use a private window in a browser with no ad blocker.
+2. In Analytics, open **Admin → Data display → DebugView**.
+3. In the private window, open `https://officialfrancismendoza.com/?ga_debug`. A panel appears at the bottom centre. Before you answer, the browser's **Network** tab, filtered on `collect`, is empty.
+4. If the panel says your browser sends Global Privacy Control or Do Not Track, turn that setting off or use another browser: nothing is measured while it is on. If it says analytics is already on or off, a choice is saved; press the button you want.
+5. Press **Accept**. The Network tab shows a request to `google-analytics.com/g/collect` with `en=page_view` and `ep.debug_mode=true`, and status 204. A 204 only means Google received the request. **DebugView showing the event is the proof that Analytics processed it**; allow a minute, and pick your device in the list at the top left.
+6. Debug mode lasts until you close the tab, so you can move between pages. Try these, and expect one event each:
 
 | Do this | Expect |
 |---|---|
@@ -223,6 +223,8 @@ Analytics runs only on `officialfrancismendoza.com`, never on localhost or a cop
 | Open an article, scroll to the end, wait 30 seconds | `article_view`, four `article_scroll_depth`, `article_engaged` |
 | About → LinkedIn; the email link | `social_profile_click`; `contact_click` |
 | CV → print, then cancel | `cv_print_requested` |
+
+Test visits count in ordinary reports too, so keep them few.
 
 Click an event in DebugView to see its parameters. If you see `scroll`, `click` or a second `page_view`, Enhanced measurement is still on. `user_engagement` is Google's own and expected.
 

@@ -34,6 +34,14 @@
     apply();
   }
 
+  // ?ga_debug sends this tab's events to DebugView, and shows where the choice stands.
+  const debugLink = new URLSearchParams(location.search).has('ga_debug');
+  let debugging = debugLink;
+  try {
+    if (debugLink) sessionStorage.setItem('ga-debug', '1');
+    else debugging = sessionStorage.getItem('ga-debug') === '1';
+  } catch (e) { /* storage blocked: this page only */ }
+
   /* ---------- Google tag ---------- */
   const here = new URL(page.path, location.origin).href;
   // Canonical address plus campaign parameters. Anything else in the query is never reported.
@@ -76,7 +84,6 @@
         allow_ad_personalization_signals: false,
         cookie_expires: 13 * MONTH / 1000,
         cookie_flags: 'SameSite=Lax;Secure',
-        ...(new URLSearchParams(location.search).has('ga_debug') && { debug_mode: true }),
       };
       // Set before the tag starts. A Google tag with its own settings in Analytics otherwise
       // applies those first: it sends a second pageview with the full address and skips these.
@@ -108,7 +115,8 @@
 
   function send(name, params) {
     if (!active) return;
-    const all = { source_page: page.path, ...params };
+    // Sent with each event: on the settings above, the tag drops it.
+    const all = { source_page: page.path, ...(debugging && { debug_mode: true }), ...params };
     Object.keys(all).forEach((k) => {
       if (all[k] === undefined || all[k] === '') delete all[k];
       else if (typeof all[k] === 'string' && !/^page_/.test(k)) all[k] = clip(all[k]);
@@ -215,9 +223,12 @@
     panel.className = 'consent';
     panel.setAttribute('role', 'region');
     panel.setAttribute('aria-label', 'Analytics choice');
+    const name = navigator.globalPrivacyControl === true ? 'Global Privacy Control' : 'Do Not Track';
+    const now = choice();
+    const status = now ? `<strong>Analytics is ${now === 'accepted' ? 'on' : 'off'} in this browser.</strong> ` : '';
     panel.innerHTML = signal
-      ? '<p>Your browser sends a privacy signal, so analytics stays off here. <a href="/privacy/">Privacy</a></p><div><button type="button" data-choice="">Close</button></div>'
-      : '<p>May this site use Google Analytics to count visits and see what is read? No advertising. Everything works either way. <a href="/privacy/">Privacy</a></p><div><button type="button" data-choice="declined">Decline</button><button type="button" data-choice="accepted">Accept</button></div>';
+      ? `<p>Your browser sends a privacy signal (${name}), so analytics stays off here. <a href="/privacy/">Privacy</a></p><div><button type="button" data-choice="">Close</button></div>`
+      : `<p>${status}May this site use Google Analytics to count visits and see what is read? No advertising. Everything works either way. <a href="/privacy/">Privacy</a></p><div><button type="button" data-choice="declined">Decline</button><button type="button" data-choice="accepted">Accept</button></div>`;
     panel.addEventListener('click', (e) => {
       const button = e.target.closest('button');
       if (!button) return;
@@ -256,4 +267,5 @@
   // A choice made in another tab applies here too.
   addEventListener('storage', (e) => { if (e.key === KEY || e.key === null) apply(); });
   apply();
+  if (debugLink) ask();
 })();
