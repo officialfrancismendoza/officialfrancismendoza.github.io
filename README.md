@@ -1,10 +1,10 @@
 # officialfrancismendoza.github.io
 
-Personal site and blog. Plain HTML, CSS and JavaScript.
+Personal site and blog at <https://officialfrancismendoza.com>. Plain HTML, CSS and JavaScript.
 
 ## One-time setup
 
-In the repository on GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+In the repository on GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**, and **Custom domain: `officialfrancismendoza.com`** with **Enforce HTTPS**. DNS is at Cloudflare. The build takes its canonical addresses from `SITE.url` in `scripts/render-site.mjs`; change both together.
 
 ## Publish an article (Writing)
 
@@ -67,7 +67,7 @@ Each build also writes page titles, descriptions, canonical URLs, social-card an
 
 ## Analytics
 
-Off until a GA4 measurement ID is set in `site.config.json`, and then only for visitors who accept. Setup, events, campaign links and reports: [docs/analytics.md](docs/analytics.md).
+GA4, configured in `site.config.json`, and only for visitors who accept. Setup, events, campaign links and reports: [docs/analytics.md](docs/analytics.md).
 
 ## Addresses
 

@@ -6,7 +6,7 @@ import { dirname, join } from 'node:path';
 import vm from 'node:vm';
 
 export const SITE = {
-  url: 'https://officialfrancismendoza.github.io',
+  url: 'https://officialfrancismendoza.com',
   author: 'Francis Mendoza',
   title: 'Francis Mendoza · Cryptographic Software Engineer',
   image: '/assets/images/portrait.jpg',

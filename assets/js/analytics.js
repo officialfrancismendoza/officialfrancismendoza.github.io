@@ -68,8 +68,7 @@
       configured = true;
       gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
       gtag('consent', 'update', { analytics_storage: 'granted' });
-      gtag('js', new Date());
-      gtag('config', ID, {
+      const settings = {
         ...arrival,
         page_title: clip(page.title, 300),
         send_page_view: false,
@@ -78,7 +77,12 @@
         cookie_expires: 13 * MONTH / 1000,
         cookie_flags: 'SameSite=Lax;Secure',
         ...(new URLSearchParams(location.search).has('ga_debug') && { debug_mode: true }),
-      });
+      };
+      // Set before the tag starts. A Google tag with its own settings in Analytics otherwise
+      // applies those first: it sends a second pageview with the full address and skips these.
+      gtag('set', settings);
+      gtag('js', new Date());
+      gtag('config', ID, settings);
       const tag = document.createElement('script');
       tag.async = true;
       tag.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ID)}`;
@@ -200,7 +204,7 @@
   addEventListener('beforeprint', () => {
     if (page.contentId !== 'cv' || printed) return;
     printed = true;
-    send('cv_download', { ...about, link_type: 'print' });
+    send('cv_print_requested', { ...about, link_type: 'print' });
   });
 
   /* ---------- consent panel ---------- */
