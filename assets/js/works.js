@@ -12,10 +12,10 @@
 window.WORKS = [
   {
     id: 'bouncy-castle',
-    title: 'Bouncy Castle',
+    title: 'Bouncy Castle: An Open-Source Cryptography Library',
     types: ['engineering', 'open-source'],
     year: 2026,
-    period: '2024–Present',
+    period: '2024 – Present',
     organization: 'Keyfactor',
     summary: 'Engineering and optimizing symmetric, AEAD and NIST-standardized post-quantum algorithms in Rust and C#, and standardizing the core Rust cryptographic APIs.',
     contribution: 'Architected and standardized core Rust cryptographic APIs; engineered and optimized algorithms in Rust and C#.',
@@ -58,7 +58,7 @@ window.WORKS = [
   },
   {
     id: 'byzantine-swaps',
-    title: 'Byzantine Swaps',
+    title: 'Byzantine Swaps: Secure Cross-Chain Atomic Asset Exchange',
     types: ['engineering', 'open-source'],
     year: 2022,
     organization: 'Linux Foundation',
