@@ -28,7 +28,7 @@ window.SIGNALS = [
   {
     id: 'garrison-icbc-2025',
     date: '2025',
-    title: 'Garrison published at IEEE ICBC 2025',
+    title: 'Research: Garrison published at IEEE ICBC 2025',
     category: 'Research',
     organization: 'IEEE',
     description: 'A defensive overlay network for critical SCADA infrastructure networks, with Edward Andert and Hokeun Kim.',
@@ -40,7 +40,7 @@ window.SIGNALS = [
   {
     id: 'keyfactor-bouncy-castle',
     date: '2024-08',
-    title: 'Cryptographic engineering on Bouncy Castle',
+    title: 'Project: Cryptographic engineering on Bouncy Castle',
     category: 'Open Source',
     organization: 'Keyfactor',
     description: 'Joined as a Cryptographic Software Engineer, working on symmetric, AEAD and NIST-standardized post-quantum algorithms in Rust and C#.',
@@ -53,7 +53,7 @@ window.SIGNALS = [
   {
     id: 'conclave-dac-2024',
     date: '2024',
-    title: 'CONClave published at DAC 2024',
+    title: 'Research: CONClave published at DAC 2024',
     category: 'Research',
     organization: 'ACM/IEEE Design Automation Conference',
     description: 'Secure and robust cooperative perception for connected autonomous vehicles using authenticated consensus and trust scoring.',
@@ -66,7 +66,7 @@ window.SIGNALS = [
   {
     id: 'byzantine-swaps-2022',
     date: '2022',
-    title: 'Byzantine Swaps, open-source cross-chain exchange',
+    title: 'Project: Byzantine Swaps, open-source cross-chain exchange',
     category: 'Open Source',
     organization: 'Linux Foundation',
     description: 'As a Security Research Intern, engineered a fault-tolerant HTLC-based system for atomic cross-chain asset exchange on Hyperledger.',
@@ -89,7 +89,7 @@ window.SIGNALS = [
   {
     id: 'arab-blockchain-week-2021',
     date: '2021',
-    title: 'Talk at Arab Blockchain Week',
+    title: 'Talk: Cybersecurity For Autonomous Vehicles Using Blockchain',
     category: 'Public Speaking',
     organization: 'Arab Blockchain Week',
     description: 'Spoke on cybersecurity for autonomous vehicles using blockchain.',
@@ -108,7 +108,7 @@ window.SIGNALS = [
   {
     id: 'arbiter-istas-2020',
     date: '2020',
-    title: 'Arbiter published at IEEE ISTAS 2020',
+    title: 'Research: Arbiter published at IEEE ISTAS 2020',
     category: 'Research',
     organization: 'IEEE',
     description: 'Improved smart city operations through a decentralized autonomous organization, with Hans Walter Behrens.',
